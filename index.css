@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ============================================
+   HIDE SCROLLBAR - SITE WIDE
+   ============================================ */
+/* Hide scrollbar for Chrome, Safari and Opera */
+body::-webkit-scrollbar,
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+body,
+html,
+* {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 50%, #0ea5e9 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.pattern-bg {
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e2e8f0' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+/* ============================================
+   SELECT COMPONENT STYLES - COMPLETE
+   ============================================ */
+
+/* ========== PORTAL & Z-INDEX FIXES ========== */
+[data-radix-portal] {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
+
+[data-radix-select-content] {
+  z-index: 99999 !important;
+  pointer-events: auto !important;
+}
+
+[data-radix-select-viewport] {
+  pointer-events: auto !important;
+}
+
+[data-radix-select-item] {
+  pointer-events: auto !important;
+}
+
+/* ========== SELECT TRIGGER ========== */
+.select-trigger {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #111827;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+}
+
+.select-trigger:hover {
+  border-color: #9ca3af;
+  background-color: #f9fafb;
+}
+
+.select-trigger:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.select-trigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background-color: #f3f4f6;
+}
+
+.select-trigger[data-placeholder] {
+  color: #6b7280;
+}
+
+/* Icon rotation on open */
+.select-trigger[data-state="open"] .select-icon {
+  transform: rotate(180deg);
+}
+
+/* ========== SELECT CONTENT (DROPDOWN) ========== */
+.select-content {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 99999;
+  max-height: 384px;
+  overflow: auto;
+  position: relative;
+}
+
+/* ========== SELECT VIEWPORT ========== */
+.select-viewport {
+  padding: 0.25rem;
+}
+
+/* Custom scrollbar for viewport */
+.select-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.select-viewport::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.select-viewport::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.select-viewport::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Firefox scrollbar */
+.select-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* ========== SELECT ITEM ========== */
+.select-item {
+  background-color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  padding-right: 2rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: #111827;
+  transition: background-color 150ms ease-in-out;
+  user-select: none;
+}
+
+.select-item:hover {
+  background-color: #eff6ff;
+}
+
+.select-item:focus {
+  background-color: #dbeafe;
+  outline: none;
+}
+
+.select-item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-item[data-state="checked"] {
+  background-color: #eff6ff;
+  font-weight: 500;
+}
+
+/* ========== SELECT INDICATOR (CHECKMARK) ========== */
+.select-indicator {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.select-indicator svg {
+  color: #2563eb;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Apply animations to content */
+.select-content[data-state="open"] {
+  animation: fadeIn 150ms ease-out, zoomIn 200ms ease-out;
+}
+
+.select-content[data-state="closed"] {
+  animation: fadeOut 150ms ease-in, zoomOut 150ms ease-in;
+}
+
+/* Side-specific animations */
+.select-content[data-side="top"][data-state="open"] {
+  animation: fadeIn 150ms ease-out, zoomIn 200ms ease-out, slideInFromBottom 200ms ease-out;
+}
+
+.select-content[data-side="bottom"][data-state="open"] {
+  animation: fadeIn 150ms ease-out, zoomIn 200ms ease-out, slideInFromTop 200ms ease-out;
+}
+
+.select-content[data-side="left"][data-state="open"] {
+  animation: fadeIn 150ms ease-out, zoomIn 200ms ease-out, slideInFromRight 200ms ease-out;
+}
+
+.select-content[data-side="right"][data-state="open"] {
+  animation: fadeIn 150ms ease-out, zoomIn 200ms ease-out, slideInFromLeft 200ms ease-out;
+}
+
+/* ========== ACCESSIBILITY ========== */
+.select-item:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .select-content {
+    max-height: 256px;
+  }
+}
+
+/* ========== DARK MODE SUPPORT (Optional) ========== */
+@media (prefers-color-scheme: dark) {
+  .select-trigger {
+    background-color: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+
+  .select-trigger:hover {
+    background-color: #374151;
+    border-color: #4b5563;
+  }
+
+  .select-content {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+
+  .select-item {
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+
+  .select-item:hover {
+    background-color: #374151;
+  }
+
+  .select-item:focus {
+    background-color: #4b5563;
+  }
+
+  .select-item[data-state="checked"] {
+    background-color: #374151;
+  }
+}
